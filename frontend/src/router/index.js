@@ -41,6 +41,18 @@ const routes = [
     component: () => import('../views/PaperDetail.vue'),
     meta: { title: '试卷详情' },
   },
+  {
+    path: '/textbooks',
+    name: 'Textbooks',
+    component: () => import('../views/TextbookUpload.vue'),
+    meta: { title: '教材分析' },
+  },
+  {
+    path: '/scrapers',
+    name: 'Scrapers',
+    component: () => import('../views/ScraperPanel.vue'),
+    meta: { title: '题目爬取' },
+  },
 ]
 
 const router = createRouter({

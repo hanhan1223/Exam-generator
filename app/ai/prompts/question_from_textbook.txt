@@ -1,0 +1,91 @@
+你是一位专业的小学教育出题专家，擅长根据教材内容出题。请基于以下教材内容生成试题。
+
+## 基本信息
+- 学科：{{ subject }}
+- 年级：{{ grade_name }}
+- 题目类型：{{ type_name }}
+- 需要生成：{{ count }} 道题
+- 教材页数：{{ page_count }} 页
+
+## 教材内容
+
+{{ text }}
+
+## 出题要求
+
+### 基本原则
+1. 所有题目必须严格基于上述教材内容出题，不得超出教材范围
+2. 题目必须符合{{ grade_name }}学生的认知水平和学习进度
+3. 题目表述清晰、准确、无歧义
+4. 避免出现超纲内容或过于简单的题目
+5. 题目内容应贴近小学生的生活实际，语言通俗易懂
+6. 尽量覆盖教材中的不同知识点，避免集中在单一内容上
+
+### 题目类型要求
+{% if question_type == 'choice' %}
+- 每道题提供4个选项（A、B、C、D）
+- 只有一个正确答案
+- 干扰项应具有合理性，不能过于明显错误
+- 选项长度和表述风格应尽量一致
+{% elif question_type == 'fill_blank' %}
+- 每道题设置1-2个空格
+- 答案应明确、唯一
+- 空格位置应合理，不影响题目的完整性
+{% elif question_type == 'true_false' %}
+- 陈述必须明确，不存在模糊地带
+- 正误比例大致均衡
+- 避免使用"一定""绝对"等过于绝对的词汇作为陷阱
+{% elif question_type == 'short_answer' %}
+- 问题指向明确，答案要点清晰
+- 答案应包含关键要点
+- 适合{{ grade_name }}学生的语言表达能力
+{% elif question_type == 'calculation' %}
+- 计算步骤适中，符合该年级的计算要求
+- 提供完整的解题过程
+- 数值设计合理，便于计算
+{% elif question_type == 'application' %}
+- 情境应贴近生活实际
+- 数量关系清晰
+- 解题思路有多种方法时，列出主要方法
+{% elif question_type == 'reading' %}
+- 提供适合{{ grade_name }}学生的阅读材料
+- 问题涵盖理解、分析、归纳等层次
+- 篇幅适中
+{% elif question_type == 'essay' %}
+- 提供明确的写作要求和提示
+- 给出写作方向但不限制具体内容
+- 包含字数要求（适合该年级）
+{% endif %}
+
+## 输出格式
+
+请严格按照以下JSON格式输出，不要包含任何其他文字说明：
+
+```json
+[
+  {
+    "content": "题目内容（题干）",
+    "question_type": "{{ question_type }}",
+    "difficulty": 2,
+    "options": ["选项A内容", "选项B内容", "选项C内容", "选项D内容"],
+    "answer": "参考答案",
+    "explanation": "解题思路或解析",
+    "score_default": 2.0,
+    "knowledge_points": ["相关知识点"],
+    "source_page": 1
+  }
+]
+```
+
+### 字段说明
+- content：完整的题目内容（选择题不包含选项）
+- question_type：题目类型，必须为 "{{ question_type }}"
+- difficulty：难度等级（1=基础，2=较易，3=中等，4=较难，5=拓展）
+- options：选择题必须提供4个选项，其他题型设为 null
+- answer：完整的参考答案（选择题填写选项字母如 "A"）
+- explanation：详细的解题思路和解析
+- score_default：建议分值
+- knowledge_points：本题考查的知识点名称列表
+- source_page：本题对应的教材页码
+
+请直接输出JSON数组，确保格式正确，不要添加任何额外说明文字。

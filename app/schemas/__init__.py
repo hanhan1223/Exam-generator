@@ -16,6 +16,13 @@ from app.schemas.paper import (
     PaperUpdate,
     QuestionSpec,
 )
+from app.schemas.textbook import (
+    TextbookCreate,
+    TextbookDetailResponse,
+    TextbookPageBrief,
+    TextbookPageResponse,
+    TextbookResponse,
+)
 
 __all__ = [
     "ApiResponse",
@@ -34,4 +41,9 @@ __all__ = [
     "PaperResponse",
     "PaperUpdate",
     "QuestionSpec",
+    "TextbookCreate",
+    "TextbookDetailResponse",
+    "TextbookPageBrief",
+    "TextbookPageResponse",
+    "TextbookResponse",
 ]

@@ -31,6 +31,14 @@
           <el-icon><Edit /></el-icon>
           <span>组卷</span>
         </el-menu-item>
+        <el-menu-item index="/textbooks">
+          <el-icon><Reading /></el-icon>
+          <span>教材分析</span>
+        </el-menu-item>
+        <el-menu-item index="/scrapers">
+          <el-icon><Connection /></el-icon>
+          <span>题目爬取</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
     <el-main class="app-main">
@@ -41,7 +49,7 @@
 
 <script setup>
 import { useRoute } from 'vue-router'
-import { Monitor, Collection, MagicStick, Document, Edit } from '@element-plus/icons-vue'
+import { Monitor, Collection, MagicStick, Document, Edit, Reading, Connection } from '@element-plus/icons-vue'
 
 const route = useRoute()
 </script>

@@ -11,12 +11,15 @@ Public API
 from app.ai.client import AIClient, ai_client
 from app.ai.parsers import parse_question_json, validate_question, validate_questions
 from app.ai.question_generator import QuestionGenerator, question_generator
+from app.ai.textbook_analyzer import TextbookAnalyzer, textbook_analyzer
 
 __all__ = [
     "AIClient",
     "ai_client",
     "QuestionGenerator",
     "question_generator",
+    "TextbookAnalyzer",
+    "textbook_analyzer",
     "parse_question_json",
     "validate_question",
     "validate_questions",
